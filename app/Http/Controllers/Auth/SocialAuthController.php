@@ -42,7 +42,15 @@ class SocialAuthController extends Controller
         try {
             $socialUser = Socialite::driver($provider)->user();
         } catch (\Exception $e) {
-            return redirect()->route('login')->with('error', 'Login via ' . ucfirst($provider) . ' gagal.');
+            // Common failure is "Invalid state" when sessions aren't persisted (local dev, proxy, etc.).
+            // Try a stateless fallback once before failing.
+            try {
+                $socialUser = Socialite::driver($provider)->stateless()->user();
+            } catch (\Exception $e2) {
+                // give a helpful message when both attempts fail
+                \Log::warning('Social auth failed for provider ' . $provider . ': ' . $e->getMessage() . ' / ' . $e2->getMessage());
+                return redirect()->route('login')->with('error', 'Login via ' . ucfirst($provider) . ' gagal. Pastikan konfigurasi OAuth (client id / secret / redirect) benar dan sesi bekerja.');
+            }
         }
 
         // Use email as primary key -- if no email, fail gracefully
