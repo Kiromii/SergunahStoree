@@ -16,7 +16,7 @@
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "APP_URL": "https://sxllilrijrmujzcjuosf.supabase.co",
-        "APP_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4bGxpbHJpanJtdWp6Y2p1b3NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1MzYzNzksImV4cCI6MjA3OTExMjM3OX0.B2Zib0gbFiYmuyE60vFyA8fELAoylBTgh_X880W0BRE",
+        "APP_KEY": "base64:9QyYN0/q9BNMTPsnEn6JM0I3vGFMiBZ3LS3Z9L8CpjI=",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
         "APP_PACKAGES_CACHE": "/tmp/packages.php",
